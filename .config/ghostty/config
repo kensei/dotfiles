@@ -1,0 +1,9 @@
+font-family = "Monaco Nerd Font Mono"
+font-family-bold = "Monaco Nerd Font Mono Bold"
+font-size = 13
+
+background = #000000
+
+theme = "iTerm2 Pastel Dark Background"
+
+command = zsh

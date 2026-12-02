@@ -3,17 +3,21 @@
 ### CPU 使用率（%）
 CPU=$(top -l 1 | awk '/CPU usage/ {printf "%.0f", $3+$5}')
 
-### メモリ使用率（%）
-MEM=$(vm_stat | awk '
-/Pages free/ {free=$3}
-/Pages active/ {active=$3}
-/Pages inactive/ {inactive=$3}
-/Pages speculative/ {spec=$3}
-/Pages wired down/ {wired=$4}
+### 物理メモリ使用率（再利用可能なキャッシュを除く）
+MEM=$(vm_stat | awk -v total="$(sysctl -n hw.memsize)" '
+/^Mach Virtual Memory Statistics:/ {page_size=$(NF-1)}
+/^Anonymous pages:/ {anon=$NF}
+/^Pages purgeable:/ {purgeable=$NF}
+/^Pages wired down:/ {wired=$NF}
+/^Pages occupied by compressor:/ {compressed=$NF}
 END {
-  used = active+inactive+spec+wired
-  total = used+free
-  printf "%.0f", used/total*100
+  if (total <= 0 || page_size <= 0 || anon == "" || purgeable == "" || wired == "" || compressed == "") {
+    print "N/A"
+    exit
+  }
+  app = anon - purgeable
+  used = (app > 0 ? app : 0) + wired + compressed
+  printf "%.0f%%", 100 * used * page_size / total
 }')
 
 ### ネットワーク種別（lan / wifi / none）
@@ -46,4 +50,4 @@ else
 fi
 
 ### 出力（" / " 区切り）
-echo "cpu ${CPU}% / mem ${MEM}% / net ${NETWORK} / batt ${BAT}"
+echo "cpu ${CPU}% / mem ${MEM} / net ${NETWORK} / batt ${BAT}"

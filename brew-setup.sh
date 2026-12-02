@@ -40,6 +40,8 @@ brew install --cask codex
   codex plugin marketplace add Unity-Technologies/unity-agent-plugin
   codex plugin add unity@unity-agent-plugin
   codex plugin add codex-security@openai-curated-remote
+  codex plugin marketplace add GoogleChrome/modern-web-guidance
+  codex plugin add modern-web-guidance@googlechrome
   codex plugin list
 )
 brew install --cask dropbox
@@ -138,7 +140,9 @@ brew install c-kermit
 brew install defuddle # html content to markdown
 brew install dex2jar
 brew install direnv
+brew install fd
 brew install ffmpeg
+brew install fzf
 brew install gdb
 (
   echo "set startup-with-shell off"
@@ -198,6 +202,7 @@ brew install python3
 brew install qemu
 brew install readline
 brew install redis
+brew install ripgrep
 brew install rsync
 brew install screen
 brew install tmux

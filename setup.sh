@@ -1,5 +1,5 @@
 #!/bin/bash
-DOT_FILES=( .bashrc .gitconfig .gitignore .inputrc .screenrc .tmux.conf .vimrc .ctags .tigrc .zshrc .zprofile)
+DOT_FILES=( .bashrc .gitconfig .gitignore .inputrc .screenrc .tmux.conf .vimrc .ctags .tigrc .zshrc .zprofile )
 
 for file in ${DOT_FILES[@]}
 do
@@ -7,7 +7,13 @@ do
 done
 
 ln -s $HOME/dotfiles/.vim/ $HOME/.vim
-ln -s $HOME/dotfiles/.config/ $HOME/.config
+
+mkdir $HOME/.config
+CONFIGS=( ghostty )
+for dir in ${CONFIGS[@]}
+do
+    ln -s $HOME/dotfiles/.config/$dir $HOME/.config/$dir
+done
 
 mkdir -p $HOME/develop/repos
 mkdir -p $HOME/develop/workspaces
