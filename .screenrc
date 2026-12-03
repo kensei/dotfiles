@@ -60,7 +60,7 @@ caption always '%?%F%{= wB}%:%{=b wk}%?%2n%f%07=%t%='
 # %{= .b}     - blue on default background.
 #  %l         - host load average.
 backtick 1 1 1 date '+%m/%d %H:%M:%S'
-backtick 2 0 0 /bin/sh "$HOME/dotfiles/mac-output-status.sh"
+backtick 2 0 0 /bin/sh "$HOME/dotfiles/scripts/mac-output-status.sh"
 hardstatus alwayslastline '%{= 7;0} %1` %{= 3} %H %L=%{= 4}%-w%46>%{= 1} %n %t* %{= 4}%+w%-54<%=%{= 3} %2`'
 
 # その他のメッセージ

@@ -1,9 +1,15 @@
+# font
 font-family = "Monaco Nerd Font Mono"
 font-family-bold = "Monaco Nerd Font Mono Bold"
-font-size = 13
+font-size = 14
 
+# style
 background = #000000
-
 theme = "iTerm2 Pastel Dark Background"
 
+# default shell
 command = zsh
+
+# corsor
+cursor-style = block
+shell-integration-features = no-cursor
