@@ -36,29 +36,24 @@ hardstatus on
 #  %=         - truncation/padding point
 caption always '%?%F%{= wB}%:%{=b wk}%?%2n%f%07=%t%='
 
-# hardstatus string description:
+# hardstatus format:
 #
-#  %m         - Two-letter month number
-#  %d         - Two-letter day number
-#  %02c       - time (hh:mm) in 24 hour format
-#  %s         - seconds
-# %{= .b}     - blue color on default background
-#  %H         - host name.
-# %{-}        - undo last color change(so now we're back to default color)
-#  %L=        - left padding start here
-#  %-w        - window list up to but not including the current window (-)
-#  %45L>      - truncation/padding marker; place this point about 45% of the
-#               way into the display area (45)
-# %{=bu br}   - attributes are bold and underline, bg is default and fg is red
-#  %n         - number of the current window.
-#  %t         - title of current window.
-# %{-}        - undo last color change
-#  %+w        - window list from the next window on (-)
-#  %-17<      - truncation/padding point. place this point zero spaces (0)
-#               from the right margin (-).
-#  %=         - truncation/paddion point.
-# %{= .b}     - blue on default background.
-#  %l         - host load average.
+#   [date] [host] [previous windows] [current window*] [next windows] [mac status]
+#
+#  %1`        - backtick 1: date '+%m/%d %H:%M:%S'
+#  %2`        - backtick 2: output from scripts/mac-output-status.sh
+#  %H         - hostname
+#  %-w        - window list before the current window
+#  %+w        - window list after the current window
+#  %n / %t*   - current window number / title (* marks the current window)
+#  %46>       - truncation marker that keeps the current window near 46%
+#  %-54<      - truncation point 54 columns from the right edge
+#  %L= / %=   - flexible padding and right alignment
+#
+#  %{= 7;0}   - white text on a black background (date)
+#  %{= 3}     - yellow text (hostname and macOS status)
+#  %{= 4}     - blue text (inactive windows)
+#  %{= 1}     - red text (current window)
 backtick 1 1 1 date '+%m/%d %H:%M:%S'
 backtick 2 0 0 /bin/sh "$HOME/dotfiles/scripts/mac-output-status.sh"
 hardstatus alwayslastline '%{= 7;0} %1` %{= 3} %H %L=%{= 4}%-w%46>%{= 1} %n %t* %{= 4}%+w%-54<%=%{= 3} %2`'
