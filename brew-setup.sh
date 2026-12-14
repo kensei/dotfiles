@@ -69,7 +69,7 @@ brew install --cask unity-cli
 )
 brew install --cask unity-hub
 ## terminal
-brew install --cask iterm2
+brew install --cask ghostty
 ## editor
 #brew install --cask 0xed                  # binary viewer (mac binary archived)
 brew install --cask sublime-text

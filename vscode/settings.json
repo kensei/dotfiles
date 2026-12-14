@@ -44,5 +44,7 @@
   "makefile.configureOnOpen": true,
   "workbench.colorTheme": "Dark Modern",
   "diffEditor.maxComputationTime": 0,
-  "editor.fontSize": 13
+  "editor.fontSize": 13,
+  "dotnet.enableXamlTools": false,
+  "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "none"
 }
