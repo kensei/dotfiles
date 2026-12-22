@@ -122,6 +122,11 @@ defaults -currentHost write -g com.apple.keyboard.modifiermapping.${keyboard_id}
 ### Automatically rearrange Spaces based on most recent use => off
 defaults write com.apple.dock mru-spaces -bool false
 
+## xcode
+
+### allow xcode access llm agent
+defaults write com.apple.dt.Xcode IDEAllowUnauthenticatedAgents -bool YES
+
 killall cfprefsd
 killall Finder
 killall Dock

@@ -42,6 +42,7 @@ brew install --cask codex
   codex plugin add codex-security@openai-curated-remote
   codex plugin marketplace add GoogleChrome/modern-web-guidance
   codex plugin add modern-web-guidance@googlechrome
+  codex mcp add xcode -- xcrun mcpbridge
   codex plugin list
 )
 brew install --cask dropbox
